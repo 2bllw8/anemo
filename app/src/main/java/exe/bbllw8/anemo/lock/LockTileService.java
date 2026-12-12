@@ -78,6 +78,7 @@ public final class LockTileService extends TileService {
                     intent, PendingIntent.FLAG_ONE_SHOT | PendingIntent.FLAG_IMMUTABLE);
             startActivityAndCollapse(pendingIntent);
         } else {
+            //noinspection deprecation
             startActivityAndCollapse(intent);
         }
     }
