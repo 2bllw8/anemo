@@ -15,7 +15,10 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.SimpleFileVisitor;
 import java.nio.file.attribute.BasicFileAttributes;
+import java.util.List;
 import java.util.Objects;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 public final class PathUtils {
     private static final String MIME_TYPE_DEFAULT = "application/octet-stream";
@@ -180,6 +183,17 @@ public final class PathUtils {
                 }
             }
             return MIME_TYPE_DEFAULT;
+        }
+    }
+
+    public static List<Path> listPathsOrEmpty(Path path) {
+        if (!Files.isDirectory(path)) {
+            return List.of();
+        }
+        try (final Stream<Path> children = Files.list(path)) {
+            return children.collect(Collectors.toList());
+        } catch (IOException e) {
+            return List.of();
         }
     }
 

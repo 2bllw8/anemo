@@ -34,12 +34,18 @@ import exe.bbllw8.anemo.R;
 import exe.bbllw8.anemo.documents.home.HomeEnvironment;
 import exe.bbllw8.anemo.lock.LockStore;
 import exe.bbllw8.anemo.lock.UnlockActivity;
-import exe.bbllw8.either.Failure;
-import exe.bbllw8.either.Success;
 import exe.bbllw8.either.Try;
 
 public final class AnemoDocumentProvider extends FileSystemProvider {
     private static final String TAG = "AnemoDocumentProvider";
+    private static final String[] DEFAULT_PROJECTION = {
+            DocumentsContract.Document.COLUMN_DOCUMENT_ID,
+            DocumentsContract.Document.COLUMN_MIME_TYPE,
+            DocumentsContract.Document.COLUMN_DISPLAY_NAME,
+            DocumentsContract.Document.COLUMN_LAST_MODIFIED,
+            DocumentsContract.Document.COLUMN_FLAGS,
+            DocumentsContract.Document.COLUMN_SIZE,
+    };
 
     private static final String[] DEFAULT_ROOT_PROJECTION = {Root.COLUMN_ROOT_ID, Root.COLUMN_FLAGS,
             Root.COLUMN_ICON, Root.COLUMN_TITLE, Root.COLUMN_DOCUMENT_ID,};
@@ -51,9 +57,7 @@ public final class AnemoDocumentProvider extends FileSystemProvider {
 
     @Override
     public boolean onCreate() {
-        if (!super.onCreate()) {
-            return false;
-        }
+        super.onCreate(DEFAULT_PROJECTION);
 
         final Context context = getContext();
         lockStore = LockStore.getInstance(context);
@@ -150,7 +154,8 @@ public final class AnemoDocumentProvider extends FileSystemProvider {
 
     @Override
     public DocumentsContract.Path findDocumentPath(String parentDocumentId,
-                                                   String childDocumentId) {
+                                                   String childDocumentId)
+            throws FileNotFoundException {
         return lockStore.isLocked()
                 ? new DocumentsContract.Path(null, Collections.emptyList())
                 : super.findDocumentPath(parentDocumentId, childDocumentId);
@@ -171,19 +176,21 @@ public final class AnemoDocumentProvider extends FileSystemProvider {
     }
 
     @Override
-    public String createDocument(String parentDocumentId, String mimeType, String displayName) {
+    public String createDocument(String parentDocumentId, String mimeType, String displayName)
+            throws FileNotFoundException {
         assertUnlocked();
         return super.createDocument(parentDocumentId, mimeType, displayName);
     }
 
     @Override
-    public void deleteDocument(String documentId) {
+    public void deleteDocument(String documentId) throws FileNotFoundException {
         assertUnlocked();
         super.deleteDocument(documentId);
     }
 
     @Override
-    public void removeDocument(String documentId, String parentDocumentId) {
+    public void removeDocument(String documentId, String parentDocumentId)
+            throws FileNotFoundException {
         deleteDocument(documentId);
     }
 
@@ -195,14 +202,16 @@ public final class AnemoDocumentProvider extends FileSystemProvider {
     }
 
     @Override
-    public String moveDocument(String sourceDocumentId, String sourceParentDocumentId,
-                               String targetParentDocumentId) {
+    public String moveDocument(String sourceDocumentId,
+                               String sourceParentDocumentId,
+                               String targetParentDocumentId) throws FileNotFoundException {
         assertUnlocked();
         return super.moveDocument(sourceDocumentId, sourceParentDocumentId, targetParentDocumentId);
     }
 
     @Override
-    public String renameDocument(String documentId, String displayName) {
+    public String renameDocument(String documentId, String displayName)
+            throws FileNotFoundException {
         assertUnlocked();
         return super.renameDocument(documentId, displayName);
     }
@@ -220,22 +229,21 @@ public final class AnemoDocumentProvider extends FileSystemProvider {
     }
 
     @Override
-    protected Try<Path> getPathForId(String docId) {
+    protected Path getPathForId(String docId) throws FileNotFoundException {
         final Path baseDir = homeEnvironment.getBaseDir();
         if (HomeEnvironment.ROOT_DOC_ID.equals(docId)) {
-            return new Success<>(baseDir);
+            return baseDir;
         } else {
             final int splitIndex = docId.indexOf('/', 1);
             if (splitIndex < 0) {
-                return new Failure<>(new FileNotFoundException("No root for " + docId));
+                throw new FileNotFoundException("No root for " + docId);
             } else {
                 final String targetPath = docId.substring(splitIndex + 1);
                 final Path target = Paths.get(baseDir.toString(), targetPath);
                 if (Files.exists(target)) {
-                    return new Success<>(target);
+                    return target;
                 } else {
-                    return new Failure<>(
-                            new FileNotFoundException("No path for " + docId + " at " + target));
+                    throw new FileNotFoundException("No path for " + docId + " at " + target);
                 }
             }
         }
@@ -259,11 +267,6 @@ public final class AnemoDocumentProvider extends FileSystemProvider {
 
     @Override
     protected void onDocIdChanged(String docId) {
-        // no-op
-    }
-
-    @Override
-    protected void onDocIdDeleted(String docId) {
         // no-op
     }
 
