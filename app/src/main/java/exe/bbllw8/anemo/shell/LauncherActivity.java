@@ -8,6 +8,7 @@ import android.app.Activity;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
 import android.provider.DocumentsContract;
 import android.widget.Toast;
@@ -45,7 +46,7 @@ public class LauncherActivity extends Activity {
             // Android 13+
             new Intent(Intent.ACTION_VIEW, ANEMO_URI).setType(TYPE_DOCS_DIRECTORY)
                     .setFlags(Intent.FLAG_ACTIVITY_FORWARD_RESULT
-                            | Intent.FLAG_ACTIVITY_PREVIOUS_IS_TOP),};
+                    | Intent.FLAG_ACTIVITY_PREVIOUS_IS_TOP),};
 
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
@@ -61,7 +62,12 @@ public class LauncherActivity extends Activity {
                     .findAny();
             if (fileIntent.isPresent()) {
                 startActivity(fileIntent.get());
-                overridePendingTransition(0, 0);
+                if (Build.VERSION.SDK_INT >= 34) {
+                    overrideActivityTransition(OVERRIDE_TRANSITION_OPEN, 0, 0);
+                } else {
+                    //noinspection deprecation
+                    overridePendingTransition(0, 0);
+                }
             } else {
                 Toast.makeText(this, R.string.launcher_no_activity, Toast.LENGTH_LONG).show();
             }

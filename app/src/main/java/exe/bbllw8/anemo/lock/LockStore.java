@@ -80,7 +80,7 @@ public final class LockStore implements SharedPreferences.OnSharedPreferenceChan
 
     @Override
     public void onSharedPreferenceChanged(@NonNull SharedPreferences sharedPreferences,
-            @Nullable String key) {
+                                          @Nullable String key) {
         if (KEY_LOCK.equals(key)) {
             onLockChanged();
         }
@@ -142,8 +142,14 @@ public final class LockStore implements SharedPreferences.OnSharedPreferenceChan
     }
 
     public boolean canAuthenticateBiometric() {
-        return Build.VERSION.SDK_INT >= 29 && biometricManager != null
-                && biometricManager.canAuthenticate() == BiometricManager.BIOMETRIC_SUCCESS;
+        if (Build.VERSION.SDK_INT < 29 || biometricManager == null) {
+            return false;
+        }
+        //noinspection deprecation
+        final int result = Build.VERSION.SDK_INT < 30
+                ? biometricManager.canAuthenticate()
+                : biometricManager.canAuthenticate(BiometricManager.Authenticators.DEVICE_CREDENTIAL);
+        return result == BiometricManager.BIOMETRIC_SUCCESS;
     }
 
     public synchronized boolean isBiometricUnlockEnabled() {
