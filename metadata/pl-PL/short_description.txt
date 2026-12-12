@@ -1,0 +1,1 @@
+Aplikacja do przechowywania prywatnych danych lokalnych na Androida.

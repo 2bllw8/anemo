@@ -1,0 +1,16 @@
+Anemo to prywatne narzędzie do lokalnego przechowywania plików dla systemu Android.
+Zamiast działać jako osobny menedżer plików z własnym interfejsem, integruje się z różnymi elementami systemu Android,
+ sprawiając wrażenie jego natywnej części.
+Ponadto umożliwia użytkownikom eksportowanie treści z innych aplikacji i zapisywanie ich w formie plików.
+
+Funkcje:
+
+• Swobodne tworzenie folderów i organizowanie plików
+• Brak widoczności plików z prywatnej przestrzeni w innych aplikacjach
+• Dostęp z poziomu systemowej aplikacji Pliki (DocumentsProviderUI)
+	• Opcjonalny skrót dla urządzeń, które nie udostępniają systemowej aplikacji Pliki
+• Blokowanie dostępu do prywatnej przestrzeni:
+	• Kafelek szybkich ustawień
+	• Automatyczna blokada po 15 minutach
+	• Hasło zabezpieczające dostęp do plików
+• Importowanie treści za pomocą systemowej funkcji udostępniania w Androidzie
