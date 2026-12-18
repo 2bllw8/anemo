@@ -1,0 +1,66 @@
+<!--
+  ~ Copyright (c) 2021 2bllw8
+  ~ SPDX-License-Identifier: GPL-3.0-only
+  -->
+<resources>
+    <string name="app_name">Anemo</string>
+
+    <string name="anemo_description">Armazenamento privado local</string>
+    <string name="anemo_info">Os arquivos armazenados no armazenamento do Anemo são privados e outros aplicativos não podem acessá-los sem o consentimento do usuário.</string>
+
+    <string name="password_label">Senha do Anemo</string>
+
+    <string name="password_hint_field">Senha</string>
+    <string name="password_hint_repeat">Digite novamente para confirmar</string>
+    <string name="password_hint_current">Senha atual</string>
+
+    <string name="password_error_length">A senha deve ter pelo menos %1$d caracteres</string>
+    <string name="password_error_mismatch">As senhas não coincidem</string>
+    <string name="password_error_wrong">Senha incorreta</string>
+
+    <string name="password_input_message">Digite sua senha do Anemo para desbloquear o armazenamento do Anemo</string>
+    <string name="password_input_action">Desbloquear</string>
+    <string name="password_input_biometric_message">Autentique-se para desbloquear o armazenamento do Anemo</string>
+    <string name="password_input_biometric_fallback">Usar senha</string>
+
+    <string name="password_set_title">Adicionar proteção por senha</string>
+    <string name="password_set_message">Defina uma senha para bloquear o acesso ao armazenamento do Anemo</string>
+    <string name="password_set_action">Definir senha</string>
+
+    <string name="password_change_title">Alterar senha</string>
+    <string name="password_change_message">Altere a senha para desbloquear o armazenamento do Anemo</string>
+    <string name="password_change_action">Alterar</string>
+    <string name="password_change_remove">Remover</string>
+
+    <string name="receiver_label">Importar para o Anemo</string>
+
+    <string name="receiver_importing_message">Importando o arquivo…</string>
+    <string name="receiver_importing_done_ok">Importado para o Anemo</string>
+    <string name="receiver_importing_done_fail">Não foi possível importar o arquivo. Tente novamente</string>
+
+    <string name="receiver_default_file_name">Arquivo compartilhado</string>
+
+    <string name="tile_title">Armazenamento Anemo</string>
+
+    <string name="tile_lock">Bloquear Anemo</string>
+    <string name="tile_unlock">Desbloquear Anemo</string>
+    <string name="tile_status_locked">Bloqueado agora</string>
+    <string name="tile_status_unlocked">Desbloqueado agora</string>
+
+    <string name="tile_auto_lock">O armazenamento do Anemo foi bloqueado automaticamente</string>
+
+    <string name="launcher_no_activity">Não foi possível encontrar o aplicativo Arquivos do sistema</string>
+    <string name="shortcut_config_long">Configuração</string>
+    <string name="shortcut_config_short">Configurar</string>
+    <string name="shortcut_config_disabled">Configuração (desativada)</string>
+
+    <string name="configuration_label">Configuração</string>
+    <string name="configuration_shortcut">Mostrar atalho na lista de aplicativos</string>
+    <string name="configuration_protection">Proteção</string>
+    <string name="configuration_password_set">Definir senha</string>
+    <string name="configuration_password_change">Alterar senha</string>
+    <string name="configuration_storage_lock">Bloquear acesso ao armazenamento</string>
+    <string name="configuration_storage_unlock">Desbloquear acesso ao armazenamento</string>
+    <string name="configuration_storage_unlock_biometric">Permitir desbloquear o armazenamento com acesso biométrico</string>
+    <string name="configuration_storage_lock_auto">Bloquear o acesso automaticamente após 15 minutos</string>
+</resources>
